@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Interactive Photo Gallery</title>
+    <meta name="description" content="An accessible photo gallery that reacts to mouse and keyboard events.">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 1rem;
+            background-color: #f5f5f5;
+        }
+
+        header, main, footer {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            text-align: center;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        figure {
+            margin: 0;
+            padding: 0.5rem;
+            background-color: #ffffff;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        figure.highlight {
+            border-color: #007acc;
+            box-shadow: 0 0 8px rgba(0, 122, 204, 0.6);
+        }
+
+        figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Accessible Photo Gallery</h1>
+        <p>
+            This gallery reacts to mouse movement and keyboard focus. 
+            Use your mouse or the Tab key to move between the images.
+        </p>
+    </header>
+
+    <main>
+        <section aria-label="Photo gallery">
+            <div class="gallery" id="photo-gallery">
+                <figure>
+                    <img src="book2.jpg"
+                         alt="A stack of colorful books on a table">
+                    <figcaption>Reading books in my free time.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="gym.jpg"
+                         alt="Person exercising in a modern gym">
+                    <figcaption>Exercising at the gym to stay healthy.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="mmm.jpg"
+                         alt="Headphones lying next to a smartphone playing music">
+                    <figcaption>Listening to music to relax.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="rrr.jpg"
+                         alt="A road leading into the mountains at sunset">
+                    <figcaption>Traveling and exploring new places.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="ccc.jpg"
+                         alt="A cup of coffee next to a laptop on a desk">
+                    <figcaption>Studying with a cup of coffee.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="ppp.jpg"
+                         alt="Green trees and a small lake ia parnk">
+                    <figcaption>Walking in nature to clear my mind.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Accessible Photo Gallery – Final JavaScript Project.</p>
+    </footer>
+
+    <script>
+        // سيتم استدعاء هذه الدالة عند تحميل الصفحة
+        window.onload = function () {
+            console.log("Page loaded – calling setupGallery()");
+            setupGallery(); // نربط الأحداث ونضيف tabindex
+        };
+
+        // دالة تجهز الجاليري: تضيف tabindex وتربط الأحداث
+        function setupGallery() {
+            const figures = document.querySelectorAll("#photo-gallery figure");
+
+            // حلقة تمر على كل صورة/فيجر
+            for (let i = 0; i < figures.length; i++) {
+                const figure = figures[i];
+
+                // إضافة tabindex حتى يمكن الوصول بالكيبورد
+                figure.setAttribute("tabindex", "0");
+
+                // الاستماع لأحداث الماوس
+                figure.addEventListener("mouseover", handleMouseOver);
+                figure.addEventListener("mouseleave", handleMouseLeave);
+
+                // الاستماع لأحداث الكيبورد (focus/blur)
+                figure.addEventListener("focus", handleFocus);
+                figure.addEventListener("blur", handleBlur);
+
+                console.log("Tabindex and event listeners added for figure " + (i + 1));
+            }
+        }
+
+        // دوال الأحداث الخاصة بالماوس
+        function handleMouseOver(event) {
+            const figure = event.currentTarget;
+            figure.classList.add("highlight");
+            console.log("Mouse over on figure");
+        }
+
+        function handleMouseLeave(event) {
+            const figure = event.currentTarget;
+            figure.classList.remove("highlight");
+            console.log("Mouse left figure");
+        }
+
+        // دوال الأحداث الخاصة بالكيبورد (focus/blur)
+        function handleFocus(event) {
+            const figure = event.currentTarget;
+            figure.classList.add("highlight");
+            console.log("Figure received keyboard focus");
+        }
+
+        function handleBlur(event) {
+            const figure = event.currentTarget;
+            figure.classList.remove("highlight");
+            console.log("Figure lost keyboard focus");
+        }
+    </script>
+</body>
+</html>
